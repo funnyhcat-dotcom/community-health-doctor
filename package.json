@@ -1,0 +1,16 @@
+{
+  "name": "community-health-doctor",
+  "version": "0.1.0",
+  "description": "Audit GitHub repository community health files such as README, LICENSE, SECURITY, CONTRIBUTING, CODE_OF_CONDUCT, templates, CODEOWNERS, and changelog.",
+  "type": "module",
+  "bin": { "community-health-doctor": "./bin/community-health-doctor.js" },
+  "scripts": {
+    "test": "node --test",
+    "check": "node --test && node bin/community-health-doctor.js examples/good --profile strict --fail-on-warning && sh -c 'node bin/community-health-doctor.js examples/bad --fail-on-error >/tmp/community-health-bad.txt; test $? -eq 1'"
+  },
+  "keywords": ["github", "community-health", "opensource", "repository", "maintainers", "repo-health", "cli"],
+  "author": "funnyhcat-dotcom",
+  "license": "MIT",
+  "engines": { "node": ">=18" },
+  "files": ["bin", "src", "examples", "docs", "README.md", "LICENSE"]
+}
